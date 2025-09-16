@@ -17,18 +17,23 @@ static DATA: LazyLock<Vec<u64>> = LazyLock::new(|| {
     data
 });
 
-const N: u64 = 10000045930000000;
-const X: u64 = 16195396392266746892;
+const N: u64 = 10000117800000000;
+const X: u64 = 5905739161907566595;
 
 fn main() {
     compute_async(|tx| {
         let mut n = N;
         let mut x = X;
         loop {
-            for _ in 0..1_000_000 {
+            n += 1;
+            x = sub(f(x), n);
+
+            for _ in 1..1_000_000 {
                 n += 1;
-                x = h(x, n);
+                x = sub(fg(x), n);
             }
+
+            x = g(x);
 
             tx.send((n, x)).unwrap();
         }
@@ -45,6 +50,11 @@ fn f(x: u64) -> u64 {
 
 fn g(x: u64) -> u64 {
     evaluate(x, &DATA[128..256])
+}
+
+/// Quickly computes [`f`](f)([`g`](g)(x)).
+fn fg(x: u64) -> u64 {
+    !x.rotate_left(17)
 }
 
 /// Evaluates a polynomial over `GF(2)[X] / (X^64 + 1)`
