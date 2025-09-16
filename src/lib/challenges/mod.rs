@@ -5,3 +5,4 @@ pub mod c4_broken_proof_of_work;
 pub mod c5_what_the_bf;
 pub mod c6_automation_is_not_enough;
 pub mod c7_weird_assembly_machine;
+pub mod c8_revisit_everything;
